@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema de Gestão de Capacitações - IMPARH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #F15A22;
+      --secondary: #009889;
+      --accent: #00A0DC;
+      --text-main: #325565;
+      --text-alt: #414042;
+      --background: #FFE6CB;
+      --card-bg: #ffffff;
+      --border-soft: #f3b891;
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--background);
+      color: var(--text-main);
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    header .left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header img.logo {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-weight: 500;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+    }
+
+    .btn-primary {
+      background-color: #fff;
+      color: var(--primary);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border: 1px dashed rgba(0, 0, 0, 0.15);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    main {
+      padding: 16px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .summary-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--text-alt);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--primary);
+    }
+
+    .badge-secondary .badge-dot {
+      background-color: var(--secondary);
+    }
+
+    .badge-accent .badge-dot {
+      background-color: var(--accent);
+    }
+
+    .filter-select {
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      outline: none;
+      background-color: #fff;
+      color: var(--text-alt);
+    }
+
+    .view-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .view-tab {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background-color: rgba(255, 255, 255, 0.7);
+      color: var(--text-alt);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .view-tab.active {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .my-view-user {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .my-view-user-label {
+      font-size: 0.8rem;
+      color: var(--text-alt);
+    }
+
+    /* Kanban Board */
+
+    .kanban-wrapper {
+      margin-top: 8px;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+    }
+
+    .kanban {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 900px;
+    }
+
+    .kanban-column {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.92));
+      border-radius: var(--radius-md);
+      padding: 10px;
+      flex: 0 0 260px;
+      display: flex;
+      flex-direction: column;
+      max-height: 72vh;
+      border: 1px solid rgba(241, 90, 34, 0.18);
+      position: relative;
+    }
+
+    .kanban-column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .kanban-column-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .kanban-column-title span {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-alt);
+      opacity: 0.8;
+    }
+
+    .kanban-column-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(0, 152, 137, 0.08);
+      color: var(--secondary);
+      border: 1px solid rgba(0, 152, 137, 0.2);
+    }
+
+    .kanban-column-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kanban-column-dropzone {
+      flex: 1;
+      border-radius: 12px;
+      padding: 4px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+      border: 1px dashed transparent;
+    }
+
+    .kanban-column-dropzone.drag-over {
+      background-color: rgba(241, 90, 34, 0.05);
+      border-color: rgba(241, 90, 34, 0.4);
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card:active {
+      cursor: grabbing;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .card-meta {
+      font-size: 0.7rem;
+      color: var(--text-alt);
+      opacity: 0.9;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .meta-pill {
+      background-color: rgba(0, 160, 220, 0.08);
+      border-radius: 999px;
+      padding: 2px 8px;
+      border: 1px solid rgba(0, 160, 220, 0.2);
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      font-size: 0.8rem;
+      color: var(--text-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background-color: rgba(50, 85, 101, 0.06);
+      color: var(--text-main);
+    }
+
+    .tag-demandante {
+      background-color: rgba(0, 152, 137, 0.1);
+      color: var(--secondary);
+    }
+
+    .tag-prioridade {
+      background-color: rgba(241, 90, 34, 0.1);
+      color: var(--primary);
+    }
+
+    .checklist {
+      background-color: rgba(241, 90, 34, 0.02);
+      border-radius: 8px;
+      padding: 6px 8px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+    }
+
+    .checklist-progress {
+      flex: 1;
+      margin: 0 8px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .checklist-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transition: width 0.18s ease;
+    }
+
+    .checklist-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      padding: 2px 0;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .checklist-item span.done {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .checklist-item.highlight {
+      background-color: rgba(0, 160, 220, 0.10);
+      border-radius: 6px;
+      padding: 3px 4px;
+    }
+
+    /* animação de chegada de novos processos */
+    .checklist-item-new {
+      animation: waveIn 0.45s ease-out;
+    }
+
+    @keyframes waveIn {
+      0% {
+        transform: translateX(14px);
+        opacity: 0;
+      }
+      60% {
+        transform: translateX(-3px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .assignee-pill {
+      margin-left: 4px;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: rgba(0, 152, 137, 0.12);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .assign-select {
+      margin-left: 4px;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background-color: #fff;
+      color: var(--text-alt);
+      max-width: 120px;
+    }
+
+    .checklist-add {
+      display: flex;
+      margin-top: 4px;
+      gap: 4px;
+    }
+
+    .checklist-add input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 3px 8px;
+      font-size: 0.75rem;
+    }
+
+    .checklist-add button {
+      border-radius: 999px;
+      border: none;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      background-color: var(--secondary);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-alt);
+      margin-top: 2px;
+      gap: 4px;
+    }
+
+    .card-flow {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .card-flow button {
+      border-radius: 999px;
+      border: none;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      background-color: rgba(0, 0, 0, 0.04);
+      color: var(--text-alt);
+    }
+
+    .card-flow button:hover {
+      background-color: rgba(241, 90, 34, 0.1);
+      color: var(--primary);
+    }
+
+    .card-footer-actions {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .card-footer-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      background-color: rgba(0, 0, 0, 0.03);
+      color: var(--text-alt);
+    }
+
+    .card-footer-btn:hover {
+      background-color: rgba(241, 90, 34, 0.12);
+      color: var(--primary);
+    }
+
+    /* animação quando todos os processos da etapa atual são concluídos */
+    .card-stage-complete {
+      border-color: rgba(0, 152, 137, 0.7);
+      box-shadow: 0 0 0 1px rgba(0, 152, 137, 0.35);
+      animation: stageComplete 0.6s ease-out;
+    }
+
+    @keyframes stageComplete {
+      0% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-1px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    /* Form de Nova Capacitação */
+
+    .panel {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(241, 90, 34, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-alt);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .panel-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .panel-field {
+      min-width: 160px;
+      flex: 1;
+    }
+
+    .panel input,
+    .panel select {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      outline: none;
+      background-color: #fff;
+      color: var(--text-alt);
+    }
+
+    /* Modal genérico */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background-color: #fff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-alt);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .template-list {
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 6px 8px;
+      max-height: 180px;
+      overflow-y: auto;
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .template-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 4px 0;
+    }
+
+    .template-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .template-item button {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 2px 4px;
+    }
+
+    .template-add {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .template-add input {
+      flex: 2;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      min-width: 140px;
+    }
+
+    .template-add select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .template-add button {
+      border-radius: 999px;
+      border: none;
+      padding: 5px 12px;
+      background-color: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* "Calendário" em formato lista consolidada */
+
+    .calendar-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .calendar-month-label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .calendar-nav {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background-color: rgba(0, 0, 0, 0.05);
+      color: var(--text-alt);
+    }
+
+    .calendar-nav:hover {
+      background-color: rgba(241, 90, 34, 0.12);
+      color: var(--primary);
+    }
+
+    .calendar-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    .calendar-row {
+      border-radius: 10px;
+      padding: 6px 8px;
+      background-color: rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .calendar-row-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .calendar-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-alt);
+    }
+
+    .calendar-row-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(0, 152, 137, 0.12);
+      color: var(--secondary);
+      font-size: 0.72rem;
+    }
+
+    .calendar-empty {
+      font-size: 0.78rem;
+      color: var(--text-alt);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      main {
+        padding: 12px;
+      }
+
+      .panel {
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="left">
+      <img class="logo" src="https://i.postimg.cc/c1DK63yx/logo_imparh_removebg_preview.png" alt="Logo IMPARH" />
+      <div>
+        <h1>Gestão de Capacitações - Escola de Governo</h1>
+        <p>Dashboard de controle por estágios · Kanban com processos padrão, equipe e checklists internos.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="btnOpenTemplates">
+        <span class="btn-icon">⚙️</span>
+        Processos padrão
+      </button>
+      <button class="btn btn-secondary" id="btnOpenTeamModal">
+        <span class="btn-icon">👥</span>
+        Equipe e atribuições
+      </button>
+      <button class="btn btn-secondary" id="btnOpenCalendar">
+        <span class="btn-icon">📋</span>
+        Visão consolidada
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="summary-badges">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span id="badgeTotal">Total: 0 capacitações</span>
+          </div>
+          <div class="badge badge-secondary">
+            <span class="badge-dot"></span>
+            <span id="badgeExecucao">Em execução: 0</span>
+          </div>
+          <div class="badge badge-accent">
+            <span class="badge-dot"></span>
+            <span id="badgeConcluidas">Finalizados: 0</span>
+          </div>
+        </div>
+        <div class="view-toggle">
+          <button class="view-tab active" id="btnViewGeral">Visão Geral</button>
+          <button class="view-tab" id="btnViewMinha">Minha Visão</button>
+        </div>
+        <div class="my-view-user" id="myViewUserWrapper" style="display:none;">
+          <span class="my-view-user-label">Sou:</span>
+          <select class="filter-select" id="myViewUserSelect">
+            <option value="">Selecione seu nome...</option>
+          </select>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <select class="filter-select" id="filterDemandante">
+          <option value="">Filtrar por demandante...</option>
+        </select>
+        <select class="filter-select" id="filterAssignee">
+          <option value="">Ver atribuições de...</option>
+        </select>
+        <button class="btn btn-ghost" id="btnLimparFiltros">Limpar filtros</button>
+      </div>
+    </div>
+
+    <!-- Form de nova capacitação -->
+    <section class="panel" id="formSection">
+      <form id="newCardForm" style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; width:100%;">
+        <div class="panel-group">
+          <div class="panel-field">
+            <label for="titulo">Título da capacitação</label>
+            <input id="titulo" name="titulo" type="text" placeholder="Ex.: Formação em Gestão de Processos" required />
+          </div>
+          <div class="panel-field">
+            <label for="orgao">Órgão demandante</label>
+            <input id="orgao" name="orgao" type="text" placeholder="Ex.: SEPOG" required />
+          </div>
+          <div class="panel-field">
+            <label for="data_inicio">Data de início</label>
+            <input id="data_inicio" name="data_inicio" type="date" />
+          </div>
+          <div class="panel-field">
+            <label for="data_fim">Data de fim</label>
+            <input id="data_fim" name="data_fim" type="date" />
+          </div>
+          <div class="panel-field" style="max-width: 210px;">
+            <label for="etapa">Etapa inicial</label>
+            <select id="etapa" name="etapa">
+              <option value="aguardando_capacitafor">Aguardando CAPACITAFOR</option>
+              <option value="orcamento_planejamento">Orçamento e Planejamento</option>
+              <option value="em_execucao">Em execução</option>
+              <option value="encerramento">Encerramento</option>
+              <option value="finalizados">Finalizados</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <span class="btn-icon">📌</span>
+          Adicionar ao quadro
+        </button>
+      </form>
+    </section>
+
+    <!-- Kanban -->
+    <section class="kanban-wrapper">
+      <div class="kanban" id="kanbanBoard">
+        <!-- Colunas geradas via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Processos Padrão -->
+  <div class="modal-backdrop" id="templatesModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Processos padrão por etapa</h2>
+        <button class="modal-close" id="btnCloseTemplates">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label for="templateStageSelect" style="font-size:0.8rem; font-weight:500;">Etapa do processo padrão</label>
+          <select id="templateStageSelect" class="filter-select" style="width:100%; border-radius:999px;">
+            <!-- Opções via JS -->
+          </select>
+        </div>
+        <div>
+          <p style="margin:4px 0 6px; font-size:0.8rem; color:var(--text-alt);">
+            Os processos definidos aqui serão adicionados automaticamente como checklist interno
+            quando a capacitação estiver nesta etapa. É possível indicar um responsável padrão.
+          </p>
+          <div class="template-list" id="templateItemsList">
+            <!-- Itens via JS -->
+          </div>
+          <div class="template-add">
+            <input id="templateNewItem" type="text" placeholder="Ex.: Validar aderência ao PDC / PAQ" />
+            <select id="templateAssigneeSelect" class="filter-select">
+              <option value="">Responsável padrão (opcional)</option>
+            </select>
+            <button type="button" id="btnAddTemplateItem">Adicionar</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnFecharModalFooter">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Equipe -->
+  <div class="modal-backdrop" id="teamModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Equipe da Escola de Governo</h2>
+        <button class="modal-close" id="btnCloseTeam">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 6px; font-size:0.8rem; color:var(--text-alt);">
+          Cadastre a equipe que atua nas capacitações. Esses nomes poderão ser atribuídos
+          às tarefas dos checklists internos de cada capacitação e também como responsáveis padrão nos processos.
+        </p>
+        <div class="template-list" id="teamList">
+          <!-- Lista de membros via JS -->
+        </div>
+        <div class="template-add">
+          <input id="teamNewName" type="text" placeholder="Nome do servidor (obrigatório)" />
+          <input id="teamNewRole" type="text" placeholder="Função / área (opcional)" />
+          <button type="button" id="btnAddTeamMember">Adicionar</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCloseTeamFooter">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar Capacitação -->
+  <div class="modal-backdrop" id="editCardModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Editar capacitação</h2>
+        <button class="modal-close" id="btnCloseEditCard">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="panel-field">
+          <label for="editTitulo">Título da capacitação</label>
+          <input id="editTitulo" type="text" />
+        </div>
+        <div class="panel-field">
+          <label for="editOrgao">Órgão demandante</label>
+          <input id="editOrgao" type="text" />
+        </div>
+        <div class="panel-field">
+          <label for="editDataInicio">Data de início</label>
+          <input id="editDataInicio" type="date" />
+        </div>
+        <div class="panel-field">
+          <label for="editDataFim">Data de fim</label>
+          <input id="editDataFim" type="date" />
+        </div>
+        <div class="panel-field">
+          <label for="editEtapa">Etapa</label>
+          <select id="editEtapa"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancelEditCard">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveEditCard">Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Visão Consolidada -->
+  <div class="modal-backdrop" id="calendarModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Visão consolidada de cursos por mês</h2>
+        <button class="modal-close" id="btnCloseCalendar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="calendar-header">
+          <button type="button" class="calendar-nav" id="btnPrevMonth">&lt;</button>
+          <span class="calendar-month-label" id="calendarMonthLabel"></span>
+          <button type="button" class="calendar-nav" id="btnNextMonth">&gt;</button>
+        </div>
+        <div class="calendar-list" id="calendarList"></div>
+        <p style="font-size:0.75rem; margin-top:6px; color:var(--text-alt);">
+          A lista apresenta as capacitações que possuem datas de início/fim dentro do mês selecionado,
+          indicando órgão demandante e etapa atual.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCloseCalendarFooter">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL COM FIREBASE + FIRESTORE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA6BFozW6a7o-FlsuaINcTvDm4KBNN_LPM",
+      authDomain: "sistema-1392e.firebaseapp.com",
+      projectId: "sistema-1392e",
+      storageBucket: "sistema-1392e.firebasestorage.app",
+      messagingSenderId: "379966903008",
+      appId: "1:379966903008:web:d5076262129cd96897b685"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const BOARD_DOC_REF = doc(db, "boards", "capacitacoes_board");
+
+    const STAGES = [
+      { id: "aguardando_capacitafor", label: "Aguardando CAPACITAFOR", hint: "Demandas aguardando validação no CAPACITAFOR." },
+      { id: "orcamento_planejamento", label: "Orçamento e Planejamento", hint: "Definição de carga horária, custos e cronograma." },
+      { id: "em_execucao", label: "Em execução", hint: "Turmas em andamento." },
+      { id: "encerramento", label: "Encerramento", hint: "Atividades finais, consolidação de presenças e documentos." },
+      { id: "finalizados", label: "Finalizados", hint: "Cursos totalmente encerrados e arquivados." }
+    ];
+
+    let viewMode = "geral";  // "geral" ou "minha"
+    let myViewUserId = "";
+    let editingCardId = null;
+    let calendarCurrentMonth = new Date();
+
+    let state = {
+      cards: [],
+      templates: {}, // { stageId: [ { id, text, defaultAssigneeId? } ] }
+      team: []
+    };
+
+    function createId(prefix) {
+      return prefix + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function getStageIndexById(stageId) {
+      return STAGES.findIndex((s) => s.id === stageId);
+    }
+
+    function getStageById(stageId) {
+      return STAGES.find((s) => s.id === stageId);
+    }
+
+    function formatDateForDisplay(value) {
+      if (!value) return "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        const [y, m, d] = value.split("-");
+        return d + "/" + m + "/" + y;
+      }
+      return value;
+    }
+
+    function parseDate(value) {
+      if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+      const [y, m, d] = value.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getTeamMemberById(id) {
+      return (state.team || []).find((m) => m.id === id);
+    }
+
+    async function saveState() {
+      try {
+        await setDoc(BOARD_DOC_REF, state, { merge: true });
+      } catch (e) {
+        console.error("Erro ao salvar no Firestore:", e);
+      }
+    }
+
+    async function loadState() {
+      try {
+        const snap = await getDoc(BOARD_DOC_REF);
+        if (snap.exists()) {
+          const data = snap.data() || {};
+          state = {
+            cards: Array.isArray(data.cards) ? data.cards : [],
+            templates: data.templates || {},
+            team: data.team || []
+          };
+        } else {
+          await setDoc(BOARD_DOC_REF, state);
+        }
+      } catch (e) {
+        console.error("Erro ao carregar do Firestore:", e);
+      }
+    }
+
+    function subscribeBoard() {
+      onSnapshot(BOARD_DOC_REF, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data() || {};
+          state = {
+            cards: Array.isArray(data.cards) ? data.cards : [],
+            templates: data.templates || {},
+            team: data.team || []
+          };
+          renderBoard();
+          const calendarBackdrop = document.getElementById("calendarModalBackdrop");
+          if (calendarBackdrop && calendarBackdrop.style.display === "flex") {
+            renderCalendar();
+          }
+        }
+      }, (error) => {
+        console.error("Erro no onSnapshot do quadro:", error);
+      });
+    }
+
+    function getCardsByStage(stageId) {
+      const demandanteEl = document.getElementById("filterDemandante");
+      const demandanteFilter = demandanteEl ? demandanteEl.value.trim().toLowerCase() : "";
+
+      let assigneeFilterRaw = "";
+      const assigneeSelectEl = document.getElementById("filterAssignee");
+      if (viewMode === "geral") {
+        assigneeFilterRaw = assigneeSelectEl ? (assigneeSelectEl.value || "") : "";
+      } else {
+        assigneeFilterRaw = myViewUserId || "";
+      }
+      const assigneeFilter = assigneeFilterRaw || "";
+
+      if (viewMode === "minha" && !myViewUserId) {
+        return [];
+      }
+
+      return state.cards.filter((c) => {
+        if (c.stageId !== stageId) return false;
+
+        if (demandanteFilter) {
+          if (!(c.orgao || "").toLowerCase().includes(demandanteFilter)) {
+            return false;
+          }
+        }
+
+        if (assigneeFilter) {
+          const hasItem = (c.checklist || []).some((i) => i.assigneeId === assigneeFilter);
+          if (!hasItem) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function clearJustAddedFlags() {
+      let changed = false;
+      state.cards.forEach((card) => {
+        (card.checklist || []).forEach((item) => {
+          if (item.justAdded) {
+            delete item.justAdded;
+            changed = true;
+          }
+        });
+      });
+      if (changed) {
+        saveState();
+      }
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById("kanbanBoard");
+      if (!boardEl) return;
+      boardEl.innerHTML = "";
+
+      STAGES.forEach((stage) => {
+        const column = document.createElement("div");
+        column.className = "kanban-column";
+        column.dataset.stageId = stage.id;
+
+        const header = document.createElement("div");
+        header.className = "kanban-column-header";
+
+        const title = document.createElement("div");
+        title.className = "kanban-column-title";
+        const spanLabel = document.createElement("div");
+        spanLabel.textContent = stage.label;
+        const spanHint = document.createElement("span");
+        spanHint.textContent = stage.hint;
+        title.appendChild(spanLabel);
+        title.appendChild(spanHint);
+
+        const badge = document.createElement("div");
+        badge.className = "kanban-column-badge";
+        const cardCount = getCardsByStage(stage.id).length;
+        badge.textContent = cardCount + " item" + (cardCount === 1 ? "" : "s");
+
+        header.appendChild(title);
+        header.appendChild(badge);
+
+        const body = document.createElement("div");
+        body.className = "kanban-column-body";
+
+        const dropzone = document.createElement("div");
+        dropzone.className = "kanban-column-dropzone";
+        dropzone.dataset.stageId = stage.id;
+        body.appendChild(dropzone);
+
+        const cards = getCardsByStage(stage.id);
+        cards.forEach((card) => {
+          dropzone.appendChild(createCardElement(card));
+        });
+
+        column.appendChild(header);
+        column.appendChild(body);
+        boardEl.appendChild(column);
+      });
+
+      attachDragAndDropHandlers();
+      updateBadges();
+      renderDemandanteFilterOptions();
+      renderAssigneeFilterOptions();
+      renderMyViewUserOptions();
+      clearJustAddedFlags();
+    }
+
+    function createCardElement(card) {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.draggable = true;
+      el.dataset.cardId = card.id;
+
+      let selectedAssignee = "";
+      const assigneeSelectEl = document.getElementById("filterAssignee");
+      if (viewMode === "geral") {
+        selectedAssignee = assigneeSelectEl ? (assigneeSelectEl.value || "") : "";
+      } else {
+        selectedAssignee = myViewUserId || "";
+      }
+
+      const header = document.createElement("div");
+      header.className = "card-header";
+
+      const title = document.createElement("div");
+      title.className = "card-title";
+      title.textContent = card.titulo || "Capacitação sem título";
+
+      const meta = document.createElement("div");
+      meta.className = "card-meta";
+
+      const dataInicio = card.dataInicio || card.dataCurso || "";
+      const dataFim = card.dataFim || "";
+
+      if (dataInicio) {
+        const d = document.createElement("div");
+        d.className = "meta-pill";
+        d.textContent = "Início: " + formatDateForDisplay(dataInicio);
+        meta.appendChild(d);
+      }
+      if (dataFim) {
+        const d = document.createElement("div");
+        d.className = "meta-pill";
+        d.textContent = "Fim: " + formatDateForDisplay(dataFim);
+        meta.appendChild(d);
+      }
+
+      header.appendChild(title);
+      header.appendChild(meta);
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const tags = document.createElement("div");
+      tags.className = "card-tags";
+
+      if (card.orgao) {
+        const tDemandante = document.createElement("span");
+        tDemandante.className = "tag tag-demandante";
+        tDemandante.textContent = card.orgao;
+        tags.appendChild(tDemandante);
+      }
+
+      const stage = getStageById(card.stageId);
+      if (stage) {
+        const tStage = document.createElement("span");
+        tStage.className = "tag";
+        tStage.textContent = stage.label;
+        tags.appendChild(tStage);
+      }
+
+      if (card.prioridade && card.prioridade === "alta") {
+        const tPri = document.createElement("span");
+        tPri.className = "tag tag-prioridade";
+        tPri.textContent = "Prioridade alta";
+        tags.appendChild(tPri);
+      }
+
+      body.appendChild(tags);
+
+      const checklist = document.createElement("div");
+      checklist.className = "checklist";
+
+      const checklistHeader = document.createElement("div");
+      checklistHeader.className = "checklist-header";
+      const chTitle = document.createElement("span");
+      chTitle.textContent = "Checklist interno";
+      const chInfo = document.createElement("span");
+      const total = card.checklist?.length || 0;
+      const done = (card.checklist || []).filter((i) => i.done).length;
+      chInfo.textContent = done + "/" + total;
+      checklistHeader.appendChild(chTitle);
+
+      const progress = document.createElement("div");
+      progress.className = "checklist-progress";
+      const progressBar = document.createElement("div");
+      progressBar.className = "checklist-progress-bar";
+      const pct = total > 0 ? (done / total) * 100 : 0;
+      progressBar.style.width = pct + "%";
+      progress.appendChild(progressBar);
+      checklistHeader.appendChild(progress);
+      checklistHeader.appendChild(chInfo);
+
+      const list = document.createElement("ul");
+      list.className = "checklist-items";
+
+      const stageItems = (card.checklist || []).filter((i) => i.stageId === card.stageId);
+      const stageComplete = stageItems.length > 0 && stageItems.every((i) => i.done);
+
+      if (stageComplete) {
+        el.classList.add("card-stage-complete");
+      }
+
+      (card.checklist || []).forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "checklist-item";
+        if (selectedAssignee && item.assigneeId === selectedAssignee) {
+          li.classList.add("highlight");
+        }
+        if (item.justAdded) {
+          li.classList.add("checklist-item-new");
+        }
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!item.done;
+        cb.dataset.cardId = card.id;
+        cb.dataset.itemId = item.id;
+        cb.addEventListener("change", onChecklistToggle);
+
+        const span = document.createElement("span");
+        if (item.done) span.classList.add("done");
+        span.textContent = item.text;
+
+        li.appendChild(cb);
+        li.appendChild(span);
+
+        const assignee = getTeamMemberById(item.assigneeId);
+        if (assignee) {
+          const pill = document.createElement("span");
+          pill.className = "assignee-pill";
+          pill.textContent = assignee.name;
+          li.appendChild(pill);
+        }
+
+        if ((state.team || []).length > 0) {
+          const select = document.createElement("select");
+          select.className = "assign-select";
+          select.dataset.cardId = card.id;
+          select.dataset.itemId = item.id;
+
+          const emptyOption = document.createElement("option");
+          emptyOption.value = "";
+          emptyOption.textContent = "—";
+          select.appendChild(emptyOption);
+
+          (state.team || []).forEach((member) => {
+            const opt = document.createElement("option");
+            opt.value = member.id;
+            opt.textContent = member.name;
+            if (item.assigneeId === member.id) {
+              opt.selected = true;
+            }
+            select.appendChild(opt);
+          });
+
+          select.addEventListener("change", onChecklistAssignChange);
+          li.appendChild(select);
+        }
+
+        list.appendChild(li);
+      });
+
+      const add = document.createElement("div");
+      add.className = "checklist-add";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Novo item de checklist...";
+      input.dataset.cardId = card.id;
+
+      const btnAdd = document.createElement("button");
+      btnAdd.type = "button";
+      btnAdd.textContent = "+";
+      btnAdd.dataset.cardId = card.id;
+      btnAdd.addEventListener("click", onChecklistAdd);
+
+      add.appendChild(input);
+      add.appendChild(btnAdd);
+
+      checklist.appendChild(checklistHeader);
+      checklist.appendChild(list);
+      checklist.appendChild(add);
+
+      body.appendChild(checklist);
+
+      const footer = document.createElement("div");
+      footer.className = "card-footer";
+
+      const createdInfo = document.createElement("span");
+      createdInfo.textContent = "ID: " + card.id.slice(-6).toUpperCase();
+
+      const flow = document.createElement("div");
+      flow.className = "card-flow";
+
+      const btnPrev = document.createElement("button");
+      btnPrev.textContent = "◀";
+      btnPrev.title = "Mover para etapa anterior";
+      btnPrev.dataset.direction = "prev";
+      btnPrev.dataset.cardId = card.id;
+      btnPrev.addEventListener("click", onMoveStageClick);
+
+      const btnNext = document.createElement("button");
+      btnNext.textContent = "▶";
+      btnNext.title = "Mover para próxima etapa";
+      btnNext.dataset.direction = "next";
+      btnNext.dataset.cardId = card.id;
+      btnNext.addEventListener("click", onMoveStageClick);
+
+      flow.appendChild(btnPrev);
+      flow.appendChild(btnNext);
+
+      const actions = document.createElement("div");
+      actions.className = "card-footer-actions";
+
+      actions.appendChild(flow);
+
+      const btnEdit = document.createElement("button");
+      btnEdit.textContent = "✏️ Editar";
+      btnEdit.className = "card-footer-btn";
+      btnEdit.dataset.cardId = card.id;
+      btnEdit.addEventListener("click", onEditCardClick);
+
+      const btnDelete = document.createElement("button");
+      btnDelete.textContent = "🗑️ Excluir";
+      btnDelete.className = "card-footer-btn";
+      btnDelete.dataset.cardId = card.id;
+      btnDelete.addEventListener("click", onDeleteCardClick);
+
+      actions.appendChild(btnEdit);
+      actions.appendChild(btnDelete);
+
+      footer.appendChild(createdInfo);
+      footer.appendChild(actions);
+
+      el.appendChild(header);
+      el.appendChild(body);
+      el.appendChild(footer);
+
+      return el;
+    }
+
+    function updateBadges() {
+      const total = state.cards.length;
+      const execucao = state.cards.filter((c) => c.stageId === "em_execucao").length;
+      const finalizados = state.cards.filter((c) => c.stageId === "finalizados").length;
+
+      document.getElementById("badgeTotal").textContent = "Total: " + total + " capacitação" + (total === 1 ? "" : "es");
+      document.getElementById("badgeExecucao").textContent = "Em execução: " + execucao;
+      document.getElementById("badgeConcluidas").textContent = "Finalizados: " + finalizados;
+    }
+
+    function renderDemandanteFilterOptions() {
+      const select = document.getElementById("filterDemandante");
+      if (!select) return;
+      const current = select.value;
+      const orgaos = new Set();
+      state.cards.forEach((c) => {
+        if (c.orgao) orgaos.add(c.orgao.trim());
+      });
+
+      const options = ['<option value="">Filtrar por demandante...</option>'];
+      Array.from(orgaos)
+        .sort((a, b) => a.localeCompare(b))
+        .forEach((o) => {
+          const selected = current === o ? " selected" : "";
+          options.push(`<option value="${o}"${selected}>${o}</option>`);
+        });
+
+      select.innerHTML = options.join("");
+    }
+
+    function renderAssigneeFilterOptions() {
+      const select = document.getElementById("filterAssignee");
+      if (!select) return;
+      const current = select.value;
+      const members = state.team || [];
+
+      const options = ['<option value="">Ver atribuições de...</option>'];
+      members
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((m) => {
+          const selected = current === m.id ? " selected" : "";
+          options.push(`<option value="${m.id}"${selected}>${m.name}</option>`);
+        });
+
+      select.innerHTML = options.join("");
+      if (!members.find((m) => m.id === current)) {
+        select.value = "";
+      }
+    }
+
+    function renderMyViewUserOptions() {
+      const select = document.getElementById("myViewUserSelect");
+      if (!select) return;
+      const current = select.value;
+      const members = state.team || [];
+
+      const options = ['<option value="">Selecione seu nome...</option>'];
+      members
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((m) => {
+          const selected = current === m.id ? " selected" : "";
+          options.push(`<option value="${m.id}"${selected}>${m.name}</option>`);
+        });
+
+      select.innerHTML = options.join("");
+
+      if (!members.find((m) => m.id === myViewUserId)) {
+        myViewUserId = "";
+      }
+    }
+
+    function onChecklistToggle(evt) {
+      const cardId = evt.target.dataset.cardId;
+      const itemId = evt.target.dataset.itemId;
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      const item = (card.checklist || []).find((i) => i.id === itemId);
+      if (!item) return;
+      item.done = evt.target.checked;
+      saveState();
+    }
+
+    function onChecklistAdd(evt) {
+      const cardId = evt.target.dataset.cardId;
+      const input = document.querySelector(`.checklist-add input[data-card-id="${cardId}"]`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      card.checklist = card.checklist || [];
+      card.checklist.push({
+        id: createId("item"),
+        text,
+        done: false,
+        assigneeId: "",
+        stageId: card.stageId || "",
+        templateId: null,
+        justAdded: true
+      });
+      input.value = "";
+      saveState();
+    }
+
+    function onChecklistAssignChange(evt) {
+      const cardId = evt.target.dataset.cardId;
+      const itemId = evt.target.dataset.itemId;
+      const newAssigneeId = evt.target.value || "";
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      const item = (card.checklist || []).find((i) => i.id === itemId);
+      if (!item) return;
+      item.assigneeId = newAssigneeId;
+      saveState();
+    }
+
+    function ensureStageChecklistForCard(card, stageId) {
+      const templatesForStage = state.templates[stageId] || [];
+      card.checklist = card.checklist || [];
+
+      templatesForStage.forEach((tpl) => {
+        const exists = card.checklist.some((item) => item.templateId === tpl.id);
+        if (!exists) {
+          card.checklist.push({
+            id: createId("item"),
+            text: tpl.text,
+            done: false,
+            assigneeId: tpl.defaultAssigneeId || "",
+            templateId: tpl.id,
+            stageId,
+            justAdded: true
+          });
+        }
+      });
+    }
+
+    function onMoveStageClick(evt) {
+      const cardId = evt.target.dataset.cardId;
+      const direction = evt.target.dataset.direction;
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      const idx = getStageIndexById(card.stageId);
+      if (idx < 0) return;
+      let newIdx = idx;
+      if (direction === "prev" && idx > 0) newIdx = idx - 1;
+      if (direction === "next" && idx < STAGES.length - 1) newIdx = idx + 1;
+      if (newIdx !== idx) {
+        card.stageId = STAGES[newIdx].id;
+        ensureStageChecklistForCard(card, card.stageId);
+        saveState();
+      }
+    }
+
+    function onEditCardClick(evt) {
+      const cardId = evt.target.dataset.cardId;
+      openEditCardModal(cardId);
+    }
+
+    function onDeleteCardClick(evt) {
+      const cardId = evt.target.dataset.cardId;
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      const confirmDelete = window.confirm(`Deseja realmente excluir a capacitação "${card.titulo}"?`);
+      if (!confirmDelete) return;
+      state.cards = state.cards.filter((c) => c.id !== cardId);
+      saveState();
+    }
+
+    function attachDragAndDropHandlers() {
+      let draggedCardId = null;
+
+      document.querySelectorAll(".card").forEach((cardEl) => {
+        cardEl.addEventListener("dragstart", (evt) => {
+          draggedCardId = cardEl.dataset.cardId;
+          evt.dataTransfer.effectAllowed = "move";
+          evt.dataTransfer.setData("text/plain", draggedCardId);
+        });
+        cardEl.addEventListener("dragend", () => {
+          draggedCardId = null;
+          document.querySelectorAll(".kanban-column-dropzone").forEach((dz) => dz.classList.remove("drag-over"));
+        });
+      });
+
+      document.querySelectorAll(".kanban-column-dropzone").forEach((dropzone) => {
+        dropzone.addEventListener("dragover", (evt) => {
+          evt.preventDefault();
+          dropzone.classList.add("drag-over");
+        });
+        dropzone.addEventListener("dragleave", () => {
+          dropzone.classList.remove("drag-over");
+        });
+        dropzone.addEventListener("drop", (evt) => {
+          evt.preventDefault();
+          dropzone.classList.remove("drag-over");
+          const cardId = evt.dataTransfer.getData("text/plain") || draggedCardId;
+          if (!cardId) return;
+          const card = state.cards.find((c) => c.id === cardId);
+          if (!card) return;
+          const stageId = dropzone.dataset.stageId;
+          card.stageId = stageId;
+          ensureStageChecklistForCard(card, stageId);
+          saveState();
+        });
+      });
+    }
+
+    function setupNewCardForm() {
+      const form = document.getElementById("newCardForm");
+      form.addEventListener("submit", (evt) => {
+        evt.preventDefault();
+        const formData = new FormData(form);
+        const titulo = formData.get("titulo").toString().trim();
+        const orgao = formData.get("orgao").toString().trim();
+        const dataInicio = formData.get("data_inicio").toString().trim();
+        const dataFim = formData.get("data_fim").toString().trim();
+        const etapa = formData.get("etapa").toString();
+
+        if (!titulo || !orgao) return;
+
+        const card = {
+          id: createId("card"),
+          titulo,
+          orgao,
+          dataInicio,
+          dataFim,
+          prioridade: "normal",
+          stageId: etapa,
+          checklist: []
+        };
+
+        ensureStageChecklistForCard(card, etapa);
+        state.cards.push(card);
+        form.reset();
+        saveState();
+      });
+    }
+
+    function renderTemplateAssigneeOptions() {
+      const select = document.getElementById("templateAssigneeSelect");
+      if (!select) return;
+      const members = state.team || [];
+      const options = ['<option value="">Responsável padrão (opcional)</option>'];
+      members
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((m) => {
+          options.push(`<option value="${m.id}">${m.name}</option>`);
+        });
+      select.innerHTML = options.join("");
+    }
+
+    function setupTemplatesModal() {
+      const backdrop = document.getElementById("templatesModalBackdrop");
+      const btnOpen = document.getElementById("btnOpenTemplates");
+      const btnClose = document.getElementById("btnCloseTemplates");
+      const btnFecharFooter = document.getElementById("btnFecharModalFooter");
+      const stageSelect = document.getElementById("templateStageSelect");
+      const listEl = document.getElementById("templateItemsList");
+      const inputNew = document.getElementById("templateNewItem");
+      const btnAdd = document.getElementById("btnAddTemplateItem");
+      const assigneeSelect = document.getElementById("templateAssigneeSelect");
+
+      function openModal() {
+        backdrop.style.display = "flex";
+        if (!stageSelect.value) {
+          stageSelect.value = STAGES[0].id;
+        }
+        renderTemplateAssigneeOptions();
+        renderTemplateList();
+      }
+
+      function closeModal() {
+        backdrop.style.display = "none";
+      }
+
+      btnOpen.addEventListener("click", openModal);
+      btnClose.addEventListener("click", closeModal);
+      btnFecharFooter.addEventListener("click", closeModal);
+
+      backdrop.addEventListener("click", (evt) => {
+        if (evt.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      stageSelect.innerHTML = STAGES.map(
+        (s) => `<option value="${s.id}">${s.label}</option>`
+      ).join("");
+
+      stageSelect.addEventListener("change", () => {
+        renderTemplateList();
+      });
+
+      function enterEditMode(rowEl, stageId, item) {
+        rowEl.innerHTML = "";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = item.text;
+        input.style.flex = "2";
+        input.style.borderRadius = "999px";
+        input.style.border = "1px solid " + getComputedStyle(document.documentElement).getPropertyValue('--border-soft');
+        input.style.padding = "4px 8px";
+        input.style.fontSize = "0.8rem";
+
+        const select = document.createElement("select");
+        select.className = "filter-select";
+        select.style.flex = "1";
+        select.style.minWidth = "140px";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Responsável padrão (opcional)";
+        select.appendChild(defaultOption);
+
+        (state.team || [])
+          .slice()
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .forEach((member) => {
+            const opt = document.createElement("option");
+            opt.value = member.id;
+            opt.textContent = member.name;
+            if (item.defaultAssigneeId === member.id) {
+              opt.selected = true;
+            }
+            select.appendChild(opt);
+          });
+
+        const actions = document.createElement("div");
+        actions.className = "template-actions";
+
+        const btnSave = document.createElement("button");
+        btnSave.type = "button";
+        btnSave.textContent = "Salvar";
+
+        const btnCancel = document.createElement("button");
+        btnCancel.type = "button";
+        btnCancel.textContent = "Cancelar";
+
+        btnSave.addEventListener("click", () => {
+          const newText = input.value.trim();
+          const newAssigneeId = select.value || "";
+          if (!newText) return;
+
+          const list = state.templates[stageId] || [];
+          const target = list.find((t) => t.id === item.id);
+          if (target) {
+            target.text = newText;
+            target.defaultAssigneeId = newAssigneeId;
+            saveState();
+          }
+        });
+
+        btnCancel.addEventListener("click", () => {
+          renderTemplateList();
+        });
+
+        actions.appendChild(btnSave);
+        actions.appendChild(btnCancel);
+
+        rowEl.style.display = "flex";
+        rowEl.style.alignItems = "center";
+        rowEl.style.gap = "6px";
+
+        rowEl.appendChild(input);
+        rowEl.appendChild(select);
+        rowEl.appendChild(actions);
+      }
+
+      function renderTemplateList() {
+        const stageId = stageSelect.value;
+        const items = state.templates[stageId] || [];
+        if (!items.length) {
+          listEl.innerHTML =
+            '<p style="font-size:0.8rem; margin:4px 0; color:var(--text-alt); opacity:0.8;">Nenhum processo padrão cadastrado para essa etapa.</p>';
+          return;
+        }
+        listEl.innerHTML = "";
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "template-item";
+
+          const span = document.createElement("span");
+          const assignee = getTeamMemberById(item.defaultAssigneeId || "");
+          span.textContent = item.text + (assignee ? " · " + assignee.name : "");
+
+          const actions = document.createElement("div");
+          actions.className = "template-actions";
+
+          const btnEdit = document.createElement("button");
+          btnEdit.type = "button";
+          btnEdit.textContent = "Editar";
+          btnEdit.addEventListener("click", () => {
+            enterEditMode(row, stageId, item);
+          });
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.textContent = "Excluir";
+          btnDel.addEventListener("click", () => {
+            const list = state.templates[stageId] || [];
+            state.templates[stageId] = list.filter((i) => i.id !== item.id);
+            saveState();
+          });
+
+          actions.appendChild(btnEdit);
+          actions.appendChild(btnDel);
+
+          row.appendChild(span);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+      }
+
+      btnAdd.addEventListener("click", () => {
+        const stageId = stageSelect.value;
+        const text = inputNew.value.trim();
+        const defaultAssigneeId = assigneeSelect.value || "";
+        if (!text) return;
+        const list = state.templates[stageId] || [];
+        list.push({ id: createId("tpl"), text, defaultAssigneeId });
+        state.templates[stageId] = list;
+        inputNew.value = "";
+        assigneeSelect.value = "";
+        saveState();
+      });
+    }
+
+    function setupTeamModal() {
+      const backdrop = document.getElementById("teamModalBackdrop");
+      const btnOpen = document.getElementById("btnOpenTeamModal");
+      const btnClose = document.getElementById("btnCloseTeam");
+      const btnCloseFooter = document.getElementById("btnCloseTeamFooter");
+      const listEl = document.getElementById("teamList");
+      const inputName = document.getElementById("teamNewName");
+      const inputRole = document.getElementById("teamNewRole");
+      const btnAdd = document.getElementById("btnAddTeamMember");
+
+      function openModal() {
+        backdrop.style.display = "flex";
+        renderTeamList();
+      }
+
+      function closeModal() {
+        backdrop.style.display = "none";
+      }
+
+      btnOpen.addEventListener("click", openModal);
+      btnClose.addEventListener("click", closeModal);
+      btnCloseFooter.addEventListener("click", closeModal);
+
+      backdrop.addEventListener("click", (evt) => {
+        if (evt.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      function renderTeamList() {
+        const members = state.team || [];
+        if (!members.length) {
+          listEl.innerHTML =
+            '<p style="font-size:0.8rem; margin:4px 0; color:var(--text-alt); opacity:0.8;">Nenhum membro cadastrado. Adicione a equipe utilizando os campos abaixo.</p>';
+          renderMyViewUserOptions();
+          renderAssigneeFilterOptions();
+          renderTemplateAssigneeOptions();
+          return;
+        }
+        listEl.innerHTML = "";
+        members.forEach((member) => {
+          const row = document.createElement("div");
+          row.className = "template-item";
+
+          const info = document.createElement("span");
+          info.textContent = member.name + (member.role ? " · " + member.role : "");
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.textContent = "Excluir";
+          btnDel.addEventListener("click", () => {
+            state.team = (state.team || []).filter((m) => m.id !== member.id);
+
+            state.cards.forEach((card) => {
+              (card.checklist || []).forEach((item) => {
+                if (item.assigneeId === member.id) {
+                  item.assigneeId = "";
+                }
+              });
+            });
+
+            Object.keys(state.templates || {}).forEach((stageId) => {
+              const list = state.templates[stageId] || [];
+              list.forEach((tpl) => {
+                if (tpl.defaultAssigneeId === member.id) {
+                  tpl.defaultAssigneeId = "";
+                }
+              });
+            });
+
+            saveState();
+          });
+
+          row.appendChild(info);
+          row.appendChild(btnDel);
+          listEl.appendChild(row);
+        });
+
+        renderMyViewUserOptions();
+        renderAssigneeFilterOptions();
+        renderTemplateAssigneeOptions();
+      }
+
+      btnAdd.addEventListener("click", () => {
+        const name = (inputName.value || "").trim();
+        const role = (inputRole.value || "").trim();
+        if (!name) return;
+        const newMember = {
+          id: createId("m"),
+          name,
+          role
+        };
+        state.team = state.team || [];
+        state.team.push(newMember);
+        inputName.value = "";
+        inputRole.value = "";
+        saveState();
+      });
+    }
+
+    function setupViewToggle() {
+      const btnGeral = document.getElementById("btnViewGeral");
+      const btnMinha = document.getElementById("btnViewMinha");
+      const myViewWrapper = document.getElementById("myViewUserWrapper");
+      const filterAssignee = document.getElementById("filterAssignee");
+      const myViewSelect = document.getElementById("myViewUserSelect");
+
+      btnGeral.addEventListener("click", () => {
+        viewMode = "geral";
+        myViewWrapper.style.display = "none";
+        btnGeral.classList.add("active");
+        btnMinha.classList.remove("active");
+        if (filterAssignee) {
+          filterAssignee.disabled = false;
+        }
+        renderBoard();
+      });
+
+      btnMinha.addEventListener("click", () => {
+        viewMode = "minha";
+        myViewWrapper.style.display = "flex";
+        btnMinha.classList.add("active");
+        btnGeral.classList.remove("active");
+        if (filterAssignee) {
+          filterAssignee.disabled = true;
+          filterAssignee.value = "";
+        }
+        renderBoard();
+      });
+
+      myViewSelect.addEventListener("change", () => {
+        myViewUserId = myViewSelect.value || "";
+        renderBoard();
+      });
+    }
+
+    function setupFilters() {
+      const filterDemandante = document.getElementById("filterDemandante");
+      const filterAssignee = document.getElementById("filterAssignee");
+      const btnLimpar = document.getElementById("btnLimparFiltros");
+
+      filterDemandante.addEventListener("change", () => {
+        renderBoard();
+      });
+
+      filterAssignee.addEventListener("change", () => {
+        if (viewMode === "geral") {
+          renderBoard();
+        }
+      });
+
+      btnLimpar.addEventListener("click", () => {
+        filterDemandante.value = "";
+        filterAssignee.value = "";
+        myViewUserId = "";
+        const myViewSelect = document.getElementById("myViewUserSelect");
+        if (myViewSelect) myViewSelect.value = "";
+        renderBoard();
+      });
+    }
+
+    function setupEditCardModal() {
+      const backdrop = document.getElementById("editCardModalBackdrop");
+      const btnClose = document.getElementById("btnCloseEditCard");
+      const btnCancel = document.getElementById("btnCancelEditCard");
+      const btnSave = document.getElementById("btnSaveEditCard");
+      const selectEtapa = document.getElementById("editEtapa");
+
+      selectEtapa.innerHTML = STAGES.map(
+        (s) => `<option value="${s.id}">${s.label}</option>`
+      ).join("");
+
+      function closeModal() {
+        backdrop.style.display = "none";
+        editingCardId = null;
+      }
+
+      btnClose.addEventListener("click", closeModal);
+      btnCancel.addEventListener("click", closeModal);
+
+      backdrop.addEventListener("click", (evt) => {
+        if (evt.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      btnSave.addEventListener("click", () => {
+        if (!editingCardId) return;
+        const card = state.cards.find((c) => c.id === editingCardId);
+        if (!card) return;
+
+        const titulo = document.getElementById("editTitulo").value.trim();
+        const orgao = document.getElementById("editOrgao").value.trim();
+        const dataInicio = document.getElementById("editDataInicio").value.trim();
+        const dataFim = document.getElementById("editDataFim").value.trim();
+        const etapa = document.getElementById("editEtapa").value;
+
+        if (!titulo || !orgao) {
+          alert("Título e órgão demandante são obrigatórios.");
+          return;
+        }
+
+        card.titulo = titulo;
+        card.orgao = orgao;
+        card.dataInicio = dataInicio;
+        card.dataFim = dataFim;
+
+        if (card.stageId !== etapa) {
+          card.stageId = etapa;
+          ensureStageChecklistForCard(card, etapa);
+        } else {
+          card.stageId = etapa;
+        }
+
+        saveState();
+        closeModal();
+      });
+    }
+
+    function openEditCardModal(cardId) {
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      editingCardId = cardId;
+
+      const backdrop = document.getElementById("editCardModalBackdrop");
+      document.getElementById("editTitulo").value = card.titulo || "";
+      document.getElementById("editOrgao").value = card.orgao || "";
+      document.getElementById("editDataInicio").value = card.dataInicio || card.dataCurso || "";
+      document.getElementById("editDataFim").value = card.dataFim || "";
+      document.getElementById("editEtapa").value = card.stageId || STAGES[0].id;
+
+      backdrop.style.display = "flex";
+    }
+
+    function setupCalendarModal() {
+      const backdrop = document.getElementById("calendarModalBackdrop");
+      const btnOpen = document.getElementById("btnOpenCalendar");
+      const btnClose = document.getElementById("btnCloseCalendar");
+      const btnCloseFooter = document.getElementById("btnCloseCalendarFooter");
+      const btnPrev = document.getElementById("btnPrevMonth");
+      const btnNext = document.getElementById("btnNextMonth");
+
+      function openModal() {
+        backdrop.style.display = "flex";
+        renderCalendar();
+      }
+
+      function closeModal() {
+        backdrop.style.display = "none";
+      }
+
+      btnOpen.addEventListener("click", openModal);
+      btnClose.addEventListener("click", closeModal);
+      btnCloseFooter.addEventListener("click", closeModal);
+
+      backdrop.addEventListener("click", (evt) => {
+        if (evt.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      btnPrev.addEventListener("click", () => {
+        calendarCurrentMonth = new Date(
+          calendarCurrentMonth.getFullYear(),
+          calendarCurrentMonth.getMonth() - 1,
+          1
+        );
+        renderCalendar();
+      });
+
+      btnNext.addEventListener("click", () => {
+        calendarCurrentMonth = new Date(
+          calendarCurrentMonth.getFullYear(),
+          calendarCurrentMonth.getMonth() + 1,
+          1
+        );
+        renderCalendar();
+      });
+    }
+
+    function renderCalendar() {
+      const listEl = document.getElementById("calendarList");
+      const label = document.getElementById("calendarMonthLabel");
+      if (!listEl || !label) return;
+
+      const year = calendarCurrentMonth.getFullYear();
+      const month = calendarCurrentMonth.getMonth();
+
+      const monthNames = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+
+      label.textContent = `${monthNames[month]} de ${year}`;
+      listEl.innerHTML = "";
+
+      const firstDayMonth = new Date(year, month, 1);
+      const lastDayMonth = new Date(year, month + 1, 0);
+
+      const items = [];
+
+      state.cards.forEach((card) => {
+        const start = parseDate(card.dataInicio || card.dataCurso);
+        let end = parseDate(card.dataFim || card.dataInicio || card.dataCurso);
+        if (!start) return;
+        if (!end) end = start;
+
+        if (end >= firstDayMonth && start <= lastDayMonth) {
+          items.push({ card, start, end });
+        }
+      });
+
+      if (!items.length) {
+        listEl.innerHTML =
+          '<p class="calendar-empty">Nenhuma capacitação com datas dentro deste mês.</p>';
+        return;
+      }
+
+      items.sort((a, b) => a.start - b.start);
+
+      items.forEach(({ card, start, end }) => {
+        const row = document.createElement("div");
+        row.className = "calendar-row";
+
+        const title = document.createElement("div");
+        title.className = "calendar-row-title";
+        title.textContent = card.titulo || "Capacitação";
+
+        const meta = document.createElement("div");
+        meta.className = "calendar-row-meta";
+
+        const orgaoSpan = document.createElement("span");
+        orgaoSpan.textContent = card.orgao ? card.orgao : "Órgão não informado";
+
+        const datesSpan = document.createElement("span");
+        const di = formatDateForDisplay(
+          `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(
+            start.getDate()
+          ).padStart(2, "0")}`
+        );
+        const df = formatDateForDisplay(
+          `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, "0")}-${String(
+            end.getDate()
+          ).padStart(2, "0")}`
+        );
+        datesSpan.textContent = `Período: ${di} – ${df}`;
+
+        const stage = getStageById(card.stageId);
+        const stageSpan = document.createElement("span");
+        stageSpan.className = "calendar-row-badge";
+        stageSpan.textContent = stage ? stage.label : "Etapa não definida";
+
+        meta.appendChild(orgaoSpan);
+        meta.appendChild(datesSpan);
+        meta.appendChild(stageSpan);
+
+        row.appendChild(title);
+        row.appendChild(meta);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function init() {
+      await loadState();
+      setupNewCardForm();
+      setupTemplatesModal();
+      setupTeamModal();
+      setupViewToggle();
+      setupFilters();
+      setupEditCardModal();
+      setupCalendarModal();
+      renderBoard();
+      subscribeBoard();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
